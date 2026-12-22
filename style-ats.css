@@ -81,7 +81,7 @@
 }
 
 .btn-primary {
-  background: #3b82f6;
+  background: var(--color-primary);
   color: #fff;
   flex: 1;
   padding: 8px 16px;
@@ -93,15 +93,15 @@
 }
 
 .btn-primary:hover {
-  background: #2563eb;
+  background: var(--color-primary-hover);
 }
 
 .btn-secondary {
-  background: #e5e7eb;
-  color: #333;
+  background: var(--color-surface-muted);
+  color: var(--color-text);
   flex: 1;
   padding: 8px 16px;
-  border: none;
+  border: 1px solid var(--color-border);
   border-radius: 4px;
   cursor: pointer;
   font-size: 13px;
@@ -109,5 +109,5 @@
 }
 
 .btn-secondary:hover {
-  background: #d1d5db;
+  background: #e2e6e9;
 }

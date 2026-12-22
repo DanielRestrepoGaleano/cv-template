@@ -26,3 +26,15 @@ function estimatePages() {
   if (printableHeight <= 0) return { pages: 1, exact: false };
   return { pages: Math.max(1, Math.ceil(printableHeight / pageHeight)), exact: false };
 }
+
+/** Refresh the status-bar page counter with the current estimate. */
+function updatePagination() {
+  const counter = document.getElementById('page-counter');
+  if (!counter) return;
+  const est = estimatePages();
+  const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+  const word = isEs
+    ? (est.pages === 1 ? 'página' : 'páginas')
+    : (est.pages === 1 ? 'page' : 'pages');
+  counter.textContent = (est.exact ? '' : '≈') + est.pages + ' ' + word;
+}

@@ -1,3 +1,24 @@
+/* ── Design tokens ───────────────────────────────────────────────────────── */
+:root {
+  --color-background: #F5F6F7;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F0F2F4;
+  --color-primary: #263B50;
+  --color-primary-hover: #1D2F40;
+  --color-accent: #577C76;
+  --color-text: #202A33;
+  --color-text-muted: #697581;
+  --color-border: #E1E5E8;
+  --color-success: #477B62;
+  --color-warning: #B7833E;
+  --color-danger: #B85C5C;
+  --font-sans: 'Inter', 'IBM Plex Sans', 'Source Sans 3', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --header-h: 56px;
+  --status-h: 34px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+}
+
 /* ── Reset & Base ─────────────────────────────────────────────────────────── */
 *,
 *::before,
@@ -8,9 +29,9 @@
 }
 
 body {
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  background: #f0f2f5;
-  color: #222;
+  font-family: var(--font-sans);
+  background: var(--color-background);
+  color: var(--color-text);
 }
 
 
@@ -21,20 +42,40 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 0 16px;
-  height: 50px;
-  background: #1a1a1a;
-  color: #fff;
+  height: var(--header-h);
+  background: var(--color-surface);
+  color: var(--color-text);
   position: sticky;
   top: 0;
   z-index: 200;
   gap: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.toolbar-brand-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+  min-width: 0;
 }
 
 .toolbar-brand {
   font-weight: 700;
   font-size: 15px;
+  color: var(--color-primary);
+  letter-spacing: 0.2px;
   white-space: nowrap;
-  flex-shrink: 0;
+}
+
+.save-status {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.save-status.error {
+  color: var(--color-danger);
 }
 
 .toolbar-actions {
@@ -48,7 +89,7 @@ body {
 .btn {
   padding: 6px 13px;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -61,38 +102,39 @@ body {
 }
 
 .btn-secondary {
-  background: #3a3a3a;
-  color: #ddd;
-  border: 1px solid #555;
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
 }
 
 .btn-lang {
-  background: #3a3a3a;
-  color: #fff;
-  border: 1px solid #555;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
   border-radius: 50px;
 }
 
 .btn-pdf {
-  background: #444;
-  color: #fff;
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
 }
 
 .btn-word {
-  background: #2b579a;
+  background: var(--color-primary);
   color: #fff;
 }
 
 .btn-reset {
   background: transparent;
-  color: #aaa;
-  border: 1px solid #444;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
 }
 
 /* ── App Layout ───────────────────────────────────────────────────────────── */
 .app-container {
   display: flex;
-  height: calc(100vh - 50px);
+  height: calc(100vh - var(--header-h) - var(--status-h));
 }
 
 /* ── Editor Panel ─────────────────────────────────────────────────────────── */
@@ -102,8 +144,8 @@ body {
   max-width: 340px;
   flex-shrink: 0;
   overflow-y: auto;
-  background: #fff;
-  border-right: 1px solid #ddd;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
   transition: width 0.2s, min-width 0.2s, border 0.2s;
 }
 
@@ -314,7 +356,7 @@ body {
 .cv-panel {
   flex: 1;
   overflow-y: auto;
-  background: #f0f2f5;
+  background: var(--color-background);
   padding: 28px 24px;
 }
 
@@ -689,12 +731,12 @@ body {
 
 /* ── AI Import button ─────────────────────────────────────────────────────── */
 .btn-ai {
-  background: #6a26cd;
+  background: var(--color-accent);
   color: #fff;
 }
 
 .btn-chat {
-  background: #0f766e;
+  background: var(--color-primary);
   color: #fff;
 }
 
@@ -879,7 +921,7 @@ body {
 }
 
 .btn-ai-import {
-  background: #6a26cd;
+  background: var(--color-accent);
   color: #fff;
   flex: 1;
 }
@@ -1259,4 +1301,32 @@ body {
   background: #fce8e8;
   color: #b91c1c;
   border: 1px solid #f5bcbc;
+}
+
+/* ── Status bar ──────────────────────────────────────────────────────────── */
+.status-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--status-h);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 0 16px;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  font-size: 12px;
+  color: var(--color-text-muted);
+  z-index: 150;
+}
+
+.status-bar-item {
+  white-space: nowrap;
+}
+
+.pdf-counter {
+  font-weight: 600;
+  color: var(--color-text);
 }

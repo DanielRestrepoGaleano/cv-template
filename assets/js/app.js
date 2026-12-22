@@ -48,6 +48,24 @@ function resetData() {
   renderCV();
 }
 
+let _saveTimer = null;
+function updateSaveStatus(ok) {
+  const el = document.getElementById('save-status');
+  if (!el) return;
+  const isEs = currentLang === 'es';
+  if (!ok) {
+    el.textContent = isEs ? '⚠️ No se pudo guardar' : '⚠️ Could not save';
+    el.className = 'save-status error';
+    return;
+  }
+  el.textContent = isEs ? 'Guardando…' : 'Saving…';
+  el.className = 'save-status';
+  clearTimeout(_saveTimer);
+  _saveTimer = setTimeout(function () {
+    el.textContent = isEs ? 'Cambios guardados' : 'All changes saved';
+  }, 600);
+}
+
 function init() {
   loadFromStorage();
 
@@ -72,6 +90,13 @@ function init() {
   renderForm();
   renderCV();
   initFormEvents();
+
+  const saveEl = document.getElementById('save-status');
+  if (saveEl) saveEl.textContent = currentLang === 'es' ? 'Cambios guardados' : 'All changes saved';
+  if (typeof updatePagination === 'function') updatePagination();
+  window.addEventListener('resize', function () {
+    if (typeof updatePagination === 'function') updatePagination();
+  });
 }
 
 /* ── ATS warning modal ───────────────────────────────────────────────────── */

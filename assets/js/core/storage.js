@@ -33,8 +33,10 @@ function storageRemove(key) {
 }
 
 function saveToStorage() {
-  return storageWrite(STORAGE_KEYS.data, JSON.stringify(cvData)) &&
-         storageWrite(STORAGE_KEYS.lang, currentLang);
+  const ok = storageWrite(STORAGE_KEYS.data, JSON.stringify(cvData)) &&
+             storageWrite(STORAGE_KEYS.lang, currentLang);
+  if (typeof updateSaveStatus === 'function') updateSaveStatus(ok);
+  return ok;
 }
 
 function loadFromStorage() {

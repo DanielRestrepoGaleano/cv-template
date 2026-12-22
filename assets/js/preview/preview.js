@@ -31,6 +31,7 @@ function renderCV() {
   const certsBlock = (certsHtml && isSectionVisible('certificaciones')) ? `<h3 class="cv-sec-title">${escHtml(getSectionTitle('certificaciones'))}<span class="cv-underline"></span></h3><ul class="cv-certs">${certsHtml}</ul>` : '';
 
   container.innerHTML = `<div class="cv-header-wrap">${photoHtml}<div class="cv-header-text"><h1 class="cv-name">${escHtml(d.nombre)}</h1><p class="cv-profession">${escHtml(d.profesion)}</p></div></div><hr class="cv-divider"><table class="cv-table"><tr><td class="cv-left">${detailsBlock}${enlacesBlock}${habilidadesBlock}</td><td class="cv-right">${perfilBlock}${expBlock}${eduBlock}${certsBlock}</td></tr></table>`;
+  if (typeof updatePagination === 'function') updatePagination();
 }
 
 function buildCvSnapshot(lang = currentLang) {
