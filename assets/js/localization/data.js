@@ -94,7 +94,8 @@ const uiLabels = {
           ats: 'Optimización ATS',
           job: 'Comparar con oferta',
           targeted: 'Adaptar a la oferta',
-          docs: 'Revisar documentos'
+          docs: 'Revisar documentos',
+          generate: 'Redactar textos'
         },
         settingsTitle: '⚙️ Configuración del Chat',
         settingsSave: 'Guardar Configuración',
@@ -222,7 +223,8 @@ const uiLabels = {
           ats: 'ATS optimization',
           job: 'Job comparison',
           targeted: 'Targeted CV',
-          docs: 'Review documents'
+          docs: 'Review documents',
+          generate: 'Draft text'
         },
         settingsTitle: '⚙️ Chat Settings',
         settingsSave: 'Save Settings',

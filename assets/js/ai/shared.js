@@ -127,6 +127,7 @@ function openAiImportModal() {
   document.getElementById('ai-import-modal').style.display = 'flex';
   syncAiLanguageUI();
   onProviderChange();
+  if (typeof focusModal === 'function') focusModal(document.getElementById('ai-import-modal'));
 }
 
 function closeAiImportModal() {
@@ -135,6 +136,7 @@ function closeAiImportModal() {
   if (keyInput) keyInput.value = '';
   document.getElementById('ai-import-modal').style.display = 'none';
   _setStatus('', '');
+  if (typeof restoreModalFocus === 'function') restoreModalFocus();
 }
 
 function openChatSettingsModal() {
@@ -147,11 +149,13 @@ function openChatSettingsModal() {
     keyInput.value = '';
     keyInput.placeholder = _chatTempKey ? _msg('(Key configurada en memoria)', '(Key set in memory)') : 'sk-…';
   }
+  if (typeof focusModal === 'function') focusModal(modal);
 }
 
 function closeChatSettingsModal() {
   const modal = document.getElementById('chat-settings-modal');
   if (modal) modal.style.display = 'none';
+  if (typeof restoreModalFocus === 'function') restoreModalFocus();
 }
 
 function saveChatSettings() {

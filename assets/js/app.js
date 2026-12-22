@@ -19,7 +19,7 @@ function updateToolbar() {
   const ui = uiLabels[currentLang];
   const editorVisible = !document.getElementById('editor-panel').classList.contains('collapsed');
   document.getElementById('btn-toggle-editor').textContent =
-    editorVisible ? ui.botones.mostrarEditor : ui.botones.ocultarEditor;
+    editorVisible ? ui.botones.ocultarEditor : ui.botones.mostrarEditor;
   document.getElementById('btn-lang').textContent = ui.botones.lang;
   document.getElementById('btn-ai').textContent = ui.ai.import.button;
   document.getElementById('btn-chat').textContent = ui.ai.chat.button;
@@ -95,6 +95,7 @@ function init() {
   if (typeof applyFontScale === 'function') applyFontScale();
   initFormEvents();
   if (typeof initInlineEditing === 'function') initInlineEditing();
+  if (typeof initModalA11y === 'function') initModalA11y();
 
   const saveEl = document.getElementById('save-status');
   if (saveEl) saveEl.textContent = currentLang === 'es' ? 'Cambios guardados' : 'All changes saved';
@@ -112,11 +113,13 @@ function openAtsModal() {
     descargarATS();
   } else {
     document.getElementById('ats-modal').style.display = 'flex';
+    if (typeof focusModal === 'function') focusModal(document.getElementById('ats-modal'));
   }
 }
 
 function closeAtsModal() {
   document.getElementById('ats-modal').style.display = 'none';
+  if (typeof restoreModalFocus === 'function') restoreModalFocus();
 }
 
 function closeAtsModalAndDownload() {

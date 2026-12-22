@@ -15,6 +15,11 @@ Una aplicación web moderna, rápida y 100% del lado del cliente para crear, edi
 - 💾 **Autoguardado y Privacidad Absoluta:** Tus datos se guardan en el `localStorage` de tu navegador. **Tu API Key nunca se guarda** (solo vive en memoria RAM) y no hay servidores intermediarios.
 - 🌐 **Bilingüe (ES / EN):** Un botón cambia el idioma de toda la interfaz.
 - 🛠️ **Sin dependencias pesadas:** HTML, CSS y Vanilla JS. Listo para GitHub Pages.
+- ✍️ **Edición directa en el CV:** Haz clic en un texto del documento para editarlo ahí mismo y saltar al campo exacto del panel.
+- 🔎 **Tamaño de letra ajustable:** Escala la vista previa y el PDF entre 80 % y 125 %.
+- 📎 **Documentos de contexto con IA:** Añade certificados, cursos o notas para que la IA sugiera si conviene incluirlos.
+- 📄 **Contador de páginas PDF:** Estima cuántas páginas A4 ocupará el CV mientras editas.
+- ♿ **Responsive y accesible:** Navegación por teclado, foco visible, manejo de foco en modales y vista de una columna en pantallas pequeñas.
 
 ---
 
@@ -45,10 +50,10 @@ Tu información es solo tuya:
 ├── style.css                  ← Estilos (UI, responsive, print)
 ├── style-ats.css              ← Estilos del modal ATS
 └── assets/js/
-    ├── core/                  ← utils, state, storage, events
+    ├── core/                  ← utils, state, storage, events, settings, a11y
     ├── localization/data.js   ← Etiquetas UI y datos por defecto
     ├── media/photo-upload.js  ← Gestión de fotos de perfil
-    ├── editor/editor.js       ← Formulario y secciones dinámicas
+    ├── editor/                ← Formulario, secciones dinámicas y edición inline
     ├── preview/               ← Vista previa y paginación
     ├── exports/               ← Exportaciones PDF, Word y ATS
     ├── ai/                    ← Proveedores, prompts, importación y chat IA

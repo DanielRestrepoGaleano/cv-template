@@ -15,6 +15,11 @@ A modern, fast, 100% client-side web application to create, edit, and export you
 - 💾 **Auto-Save & Absolute Privacy:** Data is saved in your browser's `localStorage`. **Your API Key is NEVER stored** (RAM only) and there are no middleman servers.
 - 🌐 **Bilingual (ES / EN):** Switch the entire UI language with one click.
 - 🛠️ **Lightweight:** HTML, CSS, and Vanilla JS. Ready for GitHub Pages.
+- ✍️ **Direct CV editing:** Click any text in the document to edit it inline and jump to the exact field in the sidebar.
+- 🔎 **Adjustable font size:** Scale the preview and PDF between 80% and 125%.
+- 📎 **Context documents with AI:** Add certificates, courses or notes so the AI can suggest whether to include them.
+- 📄 **PDF page counter:** Estimates how many A4 pages the CV will take while you edit.
+- ♿ **Responsive and accessible:** Keyboard navigation, visible focus, modal focus handling and a single-column view on small screens.
 
 ---
 
@@ -45,10 +50,10 @@ Your data stays on your machine:
 ├── style.css                  ← Styles (UI, responsive, print)
 ├── style-ats.css              ← ATS modal styles
 └── assets/js/
-    ├── core/                  ← utils, state, storage, events
+    ├── core/                  ← utils, state, storage, events, settings, a11y
     ├── localization/data.js   ← UI labels and default data
     ├── media/photo-upload.js  ← Profile photo management
-    ├── editor/editor.js       ← Form and dynamic sections
+    ├── editor/                ← Form, dynamic sections and inline editing
     ├── preview/               ← Preview and pagination
     ├── exports/               ← PDF, Word and ATS exports
     ├── ai/                    ← Providers, prompts, import and coaching chat
