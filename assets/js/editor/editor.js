@@ -144,6 +144,20 @@ function renderForm() {
       <div id="backup-status" class="backup-status" style="display:none"></div>
     </div>`;
 
+  const fontPct = Math.round((typeof getFontScale === 'function' ? getFontScale() : 1) * 100);
+  const appearanceTitle = isEs ? '🎨 Apariencia' : '🎨 Appearance';
+  const fontSizeLbl = isEs ? 'Tamaño de letra del CV:' : 'CV font size:';
+  const appearanceSectionHtml = `
+    <div class="form-section" id="appearance-section">
+      <p class="form-section-title">${appearanceTitle}</p>
+      <div class="photo-size-row">
+        <label for="cv-font-scale">${fontSizeLbl}</label>
+        <input type="range" id="cv-font-scale" min="80" max="125" step="5"
+               value="${fontPct}" oninput="setFontScale(this.value)">
+        <span id="cv-font-scale-val">${fontPct}%</span>
+      </div>
+    </div>`;
+
   container.innerHTML = `
     ${photoSectionHtml}
     <p class="form-title">${ui.titulo}</p>
@@ -195,6 +209,7 @@ function renderForm() {
       <p class="form-section-title">${secConfigTitle}</p>
       <div class="section-config-list">${sectionConfigHtml}</div>
     </div>
+    ${appearanceSectionHtml}
     ${backupSectionHtml}`;
 }
 

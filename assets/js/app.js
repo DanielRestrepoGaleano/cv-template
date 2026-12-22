@@ -43,6 +43,7 @@ function resetData() {
   if (!window.confirm(uiLabels[currentLang].confirmarReset)) return;
   cvData = JSON.parse(JSON.stringify(defaultCVData));
   resetPhoto();
+  if (typeof resetSettings === 'function') resetSettings();
   saveToStorage();
   renderForm();
   renderCV();
@@ -84,11 +85,13 @@ function init() {
   });
 
   initPhoto();
+  if (typeof loadSettings === 'function') loadSettings();
   loadChatState();
   document.getElementById('html-root').lang = currentLang;
   updateToolbar();
   renderForm();
   renderCV();
+  if (typeof applyFontScale === 'function') applyFontScale();
   initFormEvents();
 
   const saveEl = document.getElementById('save-status');

@@ -11,7 +11,9 @@ const STORAGE_KEYS = {
   photo: 'cvPhoto',
   photoSize: 'cvPhotoSize',
   chat: 'cv-chat-state-v1',
-  atsWarning: 'ats-warning-shown'
+  atsWarning: 'ats-warning-shown',
+  settings: 'cvSettings',
+  docs: 'cvDocs'
 };
 
 let storageError = null;
