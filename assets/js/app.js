@@ -93,6 +93,7 @@ function init() {
   renderCV();
   if (typeof applyFontScale === 'function') applyFontScale();
   initFormEvents();
+  if (typeof initInlineEditing === 'function') initInlineEditing();
 
   const saveEl = document.getElementById('save-status');
   if (saveEl) saveEl.textContent = currentLang === 'es' ? 'Cambios guardados' : 'All changes saved';

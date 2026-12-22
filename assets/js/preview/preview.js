@@ -11,26 +11,39 @@ function renderCV() {
 
   const addressLines = (d.contacto.direccion || '').split('\n').filter(l => l.trim()).map(l => escHtml(l)).join('<br>');
   const linksHtml = d.links.filter(lk => lk.label || lk.url).map(lk => `<p class="cv-link-wrap"><a href="${escHtml(lk.url)}" class="cv-link" target="_blank" rel="noopener">${escHtml(lk.label)}</a></p>`).join('');
-  const skillsHtml = d.habilidades.filter(sk => sk.categoria || sk.tecnologias).map(sk => `<div class="cv-skill"><p>${escHtml(sk.categoria)}:<br><strong>${escHtml(sk.tecnologias)}</strong></p><div class="cv-skill-bar"></div></div>`).join('');
-  const expHtml = d.experiencia.filter(e => e.cargo).map(exp => {
-    const bulletsHtml = (exp.logros || []).filter(l => l.trim()).map(l => `<li>${escHtml(l)}</li>`).join('');
-    return `<div class="cv-exp"><div class="cv-job-header"><span class="cv-job-title-text">${escHtml(exp.cargo)}</span>${exp.ubicacion ? `<span class="cv-job-loc">${escHtml(exp.ubicacion)}</span>` : ''}</div>${exp.fecha ? `<p class="cv-job-date">${escHtml(exp.fecha)}</p>` : ''}${exp.descripcion ? `<p class="cv-job-desc">${escHtml(exp.descripcion)}</p>` : ''}${bulletsHtml ? `<ul class="cv-bullets">${bulletsHtml}</ul>` : ''}</div>`;
+  const skillsHtml = d.habilidades.map((sk, i) => {
+    if (!sk.categoria && !sk.tecnologias) return '';
+    return `<div class="cv-skill"><p><span data-edit="habilidades.${i}.categoria">${escHtml(sk.categoria)}</span>:<br><strong data-edit="habilidades.${i}.tecnologias">${escHtml(sk.tecnologias)}</strong></p><div class="cv-skill-bar"></div></div>`;
   }).join('');
-  const eduHtml = d.educacion.filter(e => e.titulo).map(edu => `<div class="cv-edu"><p class="cv-edu-title">${escHtml(edu.titulo)}</p><p class="cv-edu-inst">${escHtml(edu.institucion)}${edu.fecha ? ' &nbsp;|&nbsp; <em>' + escHtml(edu.fecha) + '</em>' : ''}</p></div>`).join('');
-  const certsHtml = d.certificaciones.filter(c => c.trim()).map(c => `<li>${escHtml(c)}</li>`).join('');
+  const expHtml = d.experiencia.map((exp, i) => {
+    if (!exp.cargo) return '';
+    const bulletsHtml = (exp.logros || []).map((l, j) => {
+      if (!String(l).trim()) return '';
+      return `<li data-edit="experiencia.${i}.logros.${j}">${escHtml(l)}</li>`;
+    }).join('');
+    return `<div class="cv-exp"><div class="cv-job-header"><span class="cv-job-title-text" data-edit="experiencia.${i}.cargo">${escHtml(exp.cargo)}</span>${exp.ubicacion ? `<span class="cv-job-loc" data-edit="experiencia.${i}.ubicacion">${escHtml(exp.ubicacion)}</span>` : ''}</div>${exp.fecha ? `<p class="cv-job-date" data-edit="experiencia.${i}.fecha">${escHtml(exp.fecha)}</p>` : ''}${exp.descripcion ? `<p class="cv-job-desc" data-edit="experiencia.${i}.descripcion">${escHtml(exp.descripcion)}</p>` : ''}${bulletsHtml ? `<ul class="cv-bullets">${bulletsHtml}</ul>` : ''}</div>`;
+  }).join('');
+  const eduHtml = d.educacion.map((edu, i) => {
+    if (!edu.titulo) return '';
+    return `<div class="cv-edu"><p class="cv-edu-title" data-edit="educacion.${i}.titulo">${escHtml(edu.titulo)}</p><p class="cv-edu-inst"><span data-edit="educacion.${i}.institucion">${escHtml(edu.institucion)}</span>${edu.fecha ? ' &nbsp;|&nbsp; <em data-edit="educacion.${i}.fecha">' + escHtml(edu.fecha) + '</em>' : ''}</p></div>`;
+  }).join('');
+  const certsHtml = d.certificaciones.map((c, i) => {
+    if (!String(c).trim()) return '';
+    return `<li data-edit="certificaciones.${i}">${escHtml(c)}</li>`;
+  }).join('');
   const photoData = getPhotoData();
   const photoSize = getPhotoSize();
   const photoHtml = photoData ? `<div class="cv-photo-frame" style="width:${photoSize}px;height:${photoSize}px"><img src="${photoData}" class="cv-photo-img" alt="Foto de perfil"></div>` : '';
 
-  const detailsBlock = isSectionVisible('detalles') ? `<h3 class="cv-sec-title">${escHtml(getSectionTitle('detalles'))}<span class="cv-underline"></span></h3><p class="cv-detail"><strong>${escHtml(ui.addressCvLbl)}</strong><br><span class="cv-detail-val">${addressLines}</span></p><p class="cv-detail"><strong>${escHtml(ui.form.telefono).toUpperCase()}</strong><br><span class="cv-detail-val">${escHtml(d.contacto.telefono)}</span></p><p class="cv-detail" style="margin-bottom:28px"><strong>${escHtml(ui.emailCvLbl)}</strong><br><span class="cv-detail-val">${escHtml(d.contacto.email)}</span></p>` : '';
+  const detailsBlock = isSectionVisible('detalles') ? `<h3 class="cv-sec-title">${escHtml(getSectionTitle('detalles'))}<span class="cv-underline"></span></h3><p class="cv-detail"><strong>${escHtml(ui.addressCvLbl)}</strong><br><span class="cv-detail-val" data-edit="contacto.direccion">${addressLines}</span></p><p class="cv-detail"><strong>${escHtml(ui.form.telefono).toUpperCase()}</strong><br><span class="cv-detail-val" data-edit="contacto.telefono">${escHtml(d.contacto.telefono)}</span></p><p class="cv-detail" style="margin-bottom:28px"><strong>${escHtml(ui.emailCvLbl)}</strong><br><span class="cv-detail-val" data-edit="contacto.email">${escHtml(d.contacto.email)}</span></p>` : '';
   const enlacesBlock = (linksHtml && isSectionVisible('enlaces')) ? `<h3 class="cv-sec-title">${escHtml(getSectionTitle('enlaces'))}<span class="cv-underline"></span></h3>${linksHtml}` : '';
   const habilidadesBlock = (skillsHtml && isSectionVisible('habilidades')) ? `<h3 class="cv-sec-title" style="margin-top:24px">${escHtml(getSectionTitle('habilidades'))}<span class="cv-underline"></span></h3>${skillsHtml}` : '';
-  const perfilBlock = isSectionVisible('perfil') ? `<h3 class="cv-sec-title">${escHtml(getSectionTitle('perfil'))}<span class="cv-underline"></span></h3><p class="cv-profile">${escHtml(d.perfil)}</p>` : '';
+  const perfilBlock = isSectionVisible('perfil') ? `<h3 class="cv-sec-title">${escHtml(getSectionTitle('perfil'))}<span class="cv-underline"></span></h3><p class="cv-profile" data-edit="perfil">${escHtml(d.perfil)}</p>` : '';
   const expBlock = (expHtml && isSectionVisible('experiencia')) ? `<h3 class="cv-sec-title">${escHtml(getSectionTitle('experiencia'))}<span class="cv-underline"></span></h3>${expHtml}` : '';
   const eduBlock = (eduHtml && isSectionVisible('educacion')) ? `<h3 class="cv-sec-title">${escHtml(getSectionTitle('educacion'))}<span class="cv-underline"></span></h3>${eduHtml}` : '';
   const certsBlock = (certsHtml && isSectionVisible('certificaciones')) ? `<h3 class="cv-sec-title">${escHtml(getSectionTitle('certificaciones'))}<span class="cv-underline"></span></h3><ul class="cv-certs">${certsHtml}</ul>` : '';
 
-  container.innerHTML = `<div class="cv-header-wrap">${photoHtml}<div class="cv-header-text"><h1 class="cv-name">${escHtml(d.nombre)}</h1><p class="cv-profession">${escHtml(d.profesion)}</p></div></div><hr class="cv-divider"><table class="cv-table"><tr><td class="cv-left">${detailsBlock}${enlacesBlock}${habilidadesBlock}</td><td class="cv-right">${perfilBlock}${expBlock}${eduBlock}${certsBlock}</td></tr></table>`;
+  container.innerHTML = `<div class="cv-header-wrap">${photoHtml}<div class="cv-header-text"><h1 class="cv-name" data-edit="nombre">${escHtml(d.nombre)}</h1><p class="cv-profession" data-edit="profesion">${escHtml(d.profesion)}</p></div></div><hr class="cv-divider"><table class="cv-table"><tr><td class="cv-left">${detailsBlock}${enlacesBlock}${habilidadesBlock}</td><td class="cv-right">${perfilBlock}${expBlock}${eduBlock}${certsBlock}</td></tr></table>`;
   if (typeof updatePagination === 'function') updatePagination();
 }
 
