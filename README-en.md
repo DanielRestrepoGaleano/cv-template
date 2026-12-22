@@ -18,6 +18,7 @@ A modern, fast, 100% client-side web application to create, edit, and export you
 - ✍️ **Direct CV editing:** Click any text in the document to edit it inline and jump to the exact field in the sidebar.
 - 🔎 **Adjustable font size:** Scale the preview and PDF between 80% and 125%.
 - 📎 **Chat attachments with AI:** Attach certificates, courses or notes (PDF, DOCX, TXT or image) directly in the chat; text is extracted locally and scanned PDFs/images are read with vision.
+- 🤖 **Current default models:** `gpt-6.2-sol`, `claude-haiku-5-5`, `gemini-3.8-flash` and `openai/gpt-oss-120b`; the model field stays editable.
 - 📄 **PDF page counter:** Estimates how many A4 pages the CV will take while you edit.
 - ♿ **Responsive and accessible:** Keyboard navigation, visible focus, modal focus handling and a single-column view on small screens.
 

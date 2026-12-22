@@ -2025,3 +2025,11 @@ textarea:focus-visible,
   box-shadow: 0 1px 3px rgba(32, 42, 51, 0.18);
   flex-shrink: 0;
 }
+
+.toolbar-actions {
+  scrollbar-width: none;
+}
+
+.toolbar-actions::-webkit-scrollbar {
+  display: none;
+}
