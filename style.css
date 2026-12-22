@@ -2033,3 +2033,7 @@ textarea:focus-visible,
 .toolbar-actions::-webkit-scrollbar {
   display: none;
 }
+
+.chat-panel {
+  width: min(480px, calc(100vw - 24px));
+}
