@@ -87,6 +87,14 @@ const uiLabels = {
         button: '💬 Chat IA',
         title: '💬 Chat sobre tu CV',
         subtitle: 'Pregunta por fortalezas, mejoras, huecos o enfoque.',
+        modeLabel: 'Modo',
+        modes: {
+          general: 'General',
+          review: 'Revisión de CV',
+          ats: 'Optimización ATS',
+          job: 'Comparar con oferta',
+          targeted: 'Adaptar a la oferta'
+        },
         settingsTitle: '⚙️ Configuración del Chat',
         settingsSave: 'Guardar Configuración',
         settingsCancel: 'Cancelar',
@@ -206,6 +214,14 @@ const uiLabels = {
         button: '💬 AI Chat',
         title: '💬 Chat about your CV',
         subtitle: 'Ask about strengths, improvements, gaps or focus.',
+        modeLabel: 'Mode',
+        modes: {
+          general: 'General',
+          review: 'CV review',
+          ats: 'ATS optimization',
+          job: 'Job comparison',
+          targeted: 'Targeted CV'
+        },
         settingsTitle: '⚙️ Chat Settings',
         settingsSave: 'Save Settings',
         settingsCancel: 'Cancel',

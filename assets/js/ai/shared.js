@@ -218,6 +218,15 @@ function syncChatLanguageUI() {
   _setElPlaceholder('chat-model', chatTexts.modelPlaceholder);
   _setElPlaceholder('chat-input', chatTexts.placeholder);
 
+  const modeLabelEl = document.getElementById('chat-mode-label');
+  if (modeLabelEl) modeLabelEl.textContent = chatTexts.modeLabel;
+  const modeSelect = document.getElementById('chat-mode');
+  if (modeSelect && chatTexts.modes) {
+    modeSelect.innerHTML = Object.keys(chatTexts.modes).map(function (key) {
+      return '<option value="' + escHtml(key) + '">' + escHtml(chatTexts.modes[key]) + '</option>';
+    }).join('');
+  }
+
   const chatClose = document.getElementById('btn-chat-close');
   if (chatClose) chatClose.setAttribute('aria-label', chatTexts.closeAria);
 

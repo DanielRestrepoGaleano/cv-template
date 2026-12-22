@@ -224,6 +224,16 @@
     </div>
 
     <div class="chat-panel-body">
+      <div class="chat-mode-row">
+        <label for="chat-mode" id="chat-mode-label" class="chat-mode-label">Mode</label>
+        <select id="chat-mode" class="chat-mode-select">
+          <option value="general">General</option>
+          <option value="review">CV review</option>
+          <option value="ats">ATS optimization</option>
+          <option value="job">Job comparison</option>
+          <option value="targeted">Targeted CV</option>
+        </select>
+      </div>
       <div id="chat-status" class="chat-status" style="display:none"></div>
       <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
 

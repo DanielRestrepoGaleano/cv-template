@@ -188,6 +188,8 @@ async function sendChatMessage() {
   const provider = providerEl.value;
   const model = modelEl.value.trim();
   const message = inputEl.value.trim();
+  const modeEl = document.getElementById('chat-mode');
+  const mode = modeEl ? modeEl.value : 'general';
 
   if (!provider) { _setChatStatus('error', chatTexts.validation.providerRequired); return; }
   if (!model) { _setChatStatus('error', chatTexts.validation.modelRequired); return; }
@@ -210,7 +212,7 @@ async function sendChatMessage() {
   if (sendBtn) sendBtn.disabled = true;
 
   try {
-    const prompt = _buildChatPrompt(message);
+    const prompt = _buildCoachPrompt(mode, message);
     const reply = await _callProvider(provider, key, model, prompt);
     _appendChatMessage('assistant', String(reply || '').trim() || (currentLang === 'es' ? 'No recibí una respuesta válida.' : 'I did not receive a valid response.'), currentLang === 'es' ? 'IA' : 'AI');
     _setChatStatus('success', chatTexts.status.ready);
