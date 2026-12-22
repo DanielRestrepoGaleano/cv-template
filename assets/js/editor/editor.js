@@ -221,6 +221,9 @@ function renderForm() {
     </details>
     ${appearanceSectionHtml}
     ${backupSectionHtml}`;
+
+  // Keep the editor's photo thumbnail in sync with a photo restored from storage.
+  if (typeof refreshPhotoUI === 'function') refreshPhotoUI();
 }
 
 /** Register the form input listener exactly once (fixes handler accumulation). */
