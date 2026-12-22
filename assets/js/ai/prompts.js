@@ -62,7 +62,8 @@ const COACH_MODE_INSTRUCTIONS = {
   ats: 'Analyze ATS compatibility: section structure, standard headings, readability, formatting risks, relevant terminology, and keyword coverage. Do NOT invent a numerical ATS score. If you provide one, explain the methodology and limits, and never imply compatibility with every ATS.',
   job: 'If the message contains a job description, compare it with the CV: matching experience, matching skills, missing or under-demonstrated requirements, important keywords, and wording opportunities. Never invent qualifications.',
   targeted: 'Suggest how to adapt the CV to the job description in the message, using only the real information present. Present suggestions as reviewable edits and clearly say nothing has been changed.',
-  generate: 'Help draft professional descriptions, experience summaries, or profile statements from information the user provides. Clearly distinguish user-provided facts from suggested wording, and mark anything that still needs confirmation.'
+  generate: 'Help draft professional descriptions, experience summaries, or profile statements from information the user provides. Clearly distinguish user-provided facts from suggested wording, and mark anything that still needs confirmation.',
+  docs: 'Review the provided context documents (certificates, courses, notes). For each document, say whether it is worth adding to the CV, why, and suggest where and how to phrase it. Do not add anything automatically and do not invent facts.'
 };
 
 function _buildCoachPrompt(mode, userMessage) {
@@ -78,6 +79,10 @@ function _buildCoachPrompt(mode, userMessage) {
     ? buildCvSnapshot(currentLang)
     : (typeof cvData !== 'undefined' && cvData[currentLang] ? JSON.stringify(cvData[currentLang], null, 2) : '');
   const instruction = COACH_MODE_INSTRUCTIONS[mode] || COACH_MODE_INSTRUCTIONS.general;
+  const docsText = (typeof getContextDocsPromptText === 'function') ? getContextDocsPromptText(12000) : '';
+  const docsBlock = docsText
+    ? `\nContext documents (user-provided; use only as supporting context and never invent facts):\n---\n${docsText}\n---\n`
+    : '';
 
   return `You are a helpful CV coach inside a browser-based CV builder.
 The conversation language must be ${targetLanguage}.
@@ -85,6 +90,7 @@ Only discuss the CV shown on the page. Do not claim to edit it, do not output JS
 Never fabricate qualifications, skills, dates, or metrics.
 
 Mode: ${instruction}
+${docsBlock}
 
 Current CV snapshot:
 ---

@@ -86,6 +86,7 @@ function init() {
 
   initPhoto();
   if (typeof loadSettings === 'function') loadSettings();
+  if (typeof loadContextDocs === 'function') loadContextDocs();
   loadChatState();
   document.getElementById('html-root').lang = currentLang;
   updateToolbar();

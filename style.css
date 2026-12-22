@@ -1352,6 +1352,49 @@ body {
   transition: box-shadow 0.25s ease;
 }
 
+/* ── Context documents ───────────────────────────────────────────────────── */
+.context-docs-actions {
+  margin-bottom: 8px;
+}
+
+.context-docs-actions .btn-add {
+  display: block;
+  text-align: center;
+}
+
+.context-docs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.context-doc-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  padding: 4px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+}
+
+.context-doc-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.context-doc-meta {
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.context-docs-empty {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
 /* ── Chat mode selector ─────────────────────────────────────────────────── */
 .chat-mode-row {
   display: flex;

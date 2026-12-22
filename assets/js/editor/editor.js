@@ -158,6 +158,8 @@ function renderForm() {
       </div>
     </div>`;
 
+  const contextDocsSectionHtml = (typeof contextDocsHtml === 'function') ? contextDocsHtml() : '';
+
   container.innerHTML = `
     ${photoSectionHtml}
     <p class="form-title">${ui.titulo}</p>
@@ -209,6 +211,7 @@ function renderForm() {
       <p class="form-section-title">${secConfigTitle}</p>
       <div class="section-config-list">${sectionConfigHtml}</div>
     </div>
+    ${contextDocsSectionHtml}
     ${appearanceSectionHtml}
     ${backupSectionHtml}`;
 }

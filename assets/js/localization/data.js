@@ -93,7 +93,8 @@ const uiLabels = {
           review: 'Revisión de CV',
           ats: 'Optimización ATS',
           job: 'Comparar con oferta',
-          targeted: 'Adaptar a la oferta'
+          targeted: 'Adaptar a la oferta',
+          docs: 'Revisar documentos'
         },
         settingsTitle: '⚙️ Configuración del Chat',
         settingsSave: 'Guardar Configuración',
@@ -220,7 +221,8 @@ const uiLabels = {
           review: 'CV review',
           ats: 'ATS optimization',
           job: 'Job comparison',
-          targeted: 'Targeted CV'
+          targeted: 'Targeted CV',
+          docs: 'Review documents'
         },
         settingsTitle: '⚙️ Chat Settings',
         settingsSave: 'Save Settings',

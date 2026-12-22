@@ -222,9 +222,13 @@ function syncChatLanguageUI() {
   if (modeLabelEl) modeLabelEl.textContent = chatTexts.modeLabel;
   const modeSelect = document.getElementById('chat-mode');
   if (modeSelect && chatTexts.modes) {
+    const previousMode = modeSelect.value;
     modeSelect.innerHTML = Object.keys(chatTexts.modes).map(function (key) {
       return '<option value="' + escHtml(key) + '">' + escHtml(chatTexts.modes[key]) + '</option>';
     }).join('');
+    if (previousMode && Object.prototype.hasOwnProperty.call(chatTexts.modes, previousMode)) {
+      modeSelect.value = previousMode;
+    }
   }
 
   const chatClose = document.getElementById('btn-chat-close');
