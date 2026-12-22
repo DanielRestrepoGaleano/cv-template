@@ -60,7 +60,7 @@ function _clearKey() {
 function _setStatus(type, msg) {
   const el = document.getElementById('ai-status');
   if (!el) return;
-  el.className = 'ai-status' + (type ? ' ai-status-' + type : '');
+  el.className = 'ai-status' + (type ? ' ai-status-' + type : '') + (type === 'info' ? ' ai-status-busy' : '');
   el.textContent = msg || '';
   el.style.display = msg ? 'block' : 'none';
 }
@@ -68,7 +68,7 @@ function _setStatus(type, msg) {
 function _setChatStatus(type, msg) {
   const el = document.getElementById('chat-status');
   if (!el) return;
-  el.className = 'chat-status' + (type ? ' chat-status-' + type : '');
+  el.className = 'chat-status' + (type ? ' chat-status-' + type : '') + (type === 'info' ? ' chat-status-busy' : '');
   el.textContent = msg || '';
   el.style.display = msg ? 'block' : 'none';
 }

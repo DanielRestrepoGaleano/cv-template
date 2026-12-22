@@ -3,6 +3,7 @@
 /* ── AI import: file validation, text extraction, response parsing ──────── */
 
 const CV_MAX_BYTES = 10 * 1024 * 1024; // 10 MB
+let _importStatusTimer = null;
 
 function onCVFileSelected(input) {
   const infoEl = document.getElementById('ai-file-info');
@@ -180,8 +181,15 @@ async function runAIImport() {
     }
 
     _setStatus('info', importTexts.status.sending);
+    if (_importStatusTimer) clearInterval(_importStatusTimer);
+    const importStarted = Date.now();
+    _importStatusTimer = setInterval(function () {
+      const el = document.getElementById('ai-status');
+      if (el) el.textContent = importTexts.status.sending + ' ' + Math.floor((Date.now() - importStarted) / 1000) + ' s';
+    }, 500);
     const prompt = _buildPrompt(text);
     const rawResp = await _callProvider(provider, _tempKey, model, prompt, null, { jsonMode: true });
+    if (_importStatusTimer) { clearInterval(_importStatusTimer); _importStatusTimer = null; }
 
     _clearKey();
     _setStatus('info', importTexts.status.processing);
@@ -207,6 +215,7 @@ async function runAIImport() {
     }
     _setStatus('error', '❌ ' + msg);
   } finally {
+    if (_importStatusTimer) { clearInterval(_importStatusTimer); _importStatusTimer = null; }
     importBtn.disabled = false;
   }
 }

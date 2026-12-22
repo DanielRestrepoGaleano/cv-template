@@ -10,14 +10,22 @@ const CHAT_STORAGE_KEY = 'cv-chat-state-v1';
 const CHAT_MAX_MESSAGE_CHARS = 2000;
 const CHAT_MAX_CONTEXT_CHARS = 12000;
 let _chatBusy = false;
+let _chatStatusTimer = null;
 
 function _defaultChatPrefs() {
   return {
     provider: 'openai',
-    model: 'gpt-4o-mini',
+    model: AI_PROVIDERS.openai.defaultModel,
     open: false
   };
 }
+
+const DEPRECATED_MODEL_MAP = {
+  'gpt-4o-mini': 'gpt-6.2-sol',
+  'claude-3-5-haiku-20241022': 'claude-haiku-5-5',
+  'gemini-1.5-flash': 'gemini-3.8-flash',
+  'llama-3.1-8b-instant': 'openai/gpt-oss-120b'
+};
 
 let CHAT_PREFS = {
   es: _defaultChatPrefs(),
@@ -25,7 +33,9 @@ let CHAT_PREFS = {
 };
 
 function _cloneChatPrefs(source) {
-  return Object.assign(_defaultChatPrefs(), source || {});
+  const prefs = Object.assign(_defaultChatPrefs(), source || {});
+  if (prefs.model && DEPRECATED_MODEL_MAP[prefs.model]) prefs.model = DEPRECATED_MODEL_MAP[prefs.model];
+  return prefs;
 }
 
 function _getChatPrefs() {
@@ -94,9 +104,14 @@ function renderChatMessages() {
   container.innerHTML = thread.map(function (message) {
     const role = message.role || 'assistant';
     const meta = message.meta || (role === 'user' ? (currentLang === 'es' ? 'Tú' : 'You') : (currentLang === 'es' ? 'IA' : 'AI'));
+    const isAssistant = role === 'assistant';
+    const bubbleClass = 'chat-message-bubble' + (isAssistant ? ' markdown' : '');
+    const bubbleHtml = isAssistant && typeof _renderChatMarkdown === 'function'
+      ? _renderChatMarkdown(message.text)
+      : _escapeChatText(message.text);
     return `
       <div class="chat-message ${escHtml(role)}">
-        <div class="chat-message-bubble">${_escapeChatText(message.text)}</div>
+        <div class="${bubbleClass}">${bubbleHtml}</div>
         <div class="chat-message-meta">${escHtml(meta)}</div>
       </div>`;
   }).join('');
@@ -217,6 +232,12 @@ async function sendChatMessage() {
   }
   _appendChatMessage('user', displayMessage, currentLang === 'es' ? 'Tú' : 'You');
   _setChatStatus('info', chatTexts.status.sending);
+  if (_chatStatusTimer) clearInterval(_chatStatusTimer);
+  const chatStarted = Date.now();
+  _chatStatusTimer = setInterval(function () {
+    const el = document.getElementById('chat-status');
+    if (el) el.textContent = chatTexts.status.sending + ' ' + Math.floor((Date.now() - chatStarted) / 1000) + ' s';
+  }, 500);
   _setChatBusy(true);
   if (sendBtn) sendBtn.disabled = true;
 
@@ -240,6 +261,7 @@ async function sendChatMessage() {
     _appendChatMessage('error', (currentLang === 'es' ? 'Error: ' : 'Error: ') + msg, currentLang === 'es' ? 'Error' : 'Error');
     _setChatStatus('error', chatTexts.status.error + ' ' + msg);
   } finally {
+    if (_chatStatusTimer) { clearInterval(_chatStatusTimer); _chatStatusTimer = null; }
     _setChatBusy(false);
     if (sendBtn) sendBtn.disabled = false;
     if (inputEl) inputEl.focus();

@@ -8,23 +8,23 @@
 const AI_PROVIDERS = {
   openai: {
     label: 'OpenAI (ChatGPT)',
-    defaultModel: 'gpt-4o-mini',
-    placeholder: 'gpt-4o-mini, gpt-4o, gpt-3.5-turbo…'
+    defaultModel: 'gpt-6.2-sol',
+    placeholder: 'gpt-6.2-sol, gpt-6.2-astra, gpt-5.5…'
   },
   claude: {
     label: 'Claude (Anthropic)',
-    defaultModel: 'claude-3-5-haiku-20241022',
-    placeholder: 'claude-3-5-haiku-20241022, claude-3-5-sonnet-20241022…'
+    defaultModel: 'claude-haiku-5-5',
+    placeholder: 'claude-haiku-5-5, claude-sonnet-5-5, claude-opus-5-6…'
   },
   gemini: {
     label: 'Gemini (Google)',
-    defaultModel: 'gemini-1.5-flash',
-    placeholder: 'gemini-1.5-flash, gemini-1.5-pro, gemini-2.0-flash…'
+    defaultModel: 'gemini-3.8-flash',
+    placeholder: 'gemini-3.8-flash, gemini-helium, gemini-3.6-flash…'
   },
   groq: {
     label: 'Groq',
-    defaultModel: 'llama-3.1-8b-instant',
-    placeholder: 'llama-3.1-8b-instant, mixtral-8x7b-32768, llama3-70b-8192…'
+    defaultModel: 'openai/gpt-oss-120b',
+    placeholder: 'openai/gpt-oss-120b…'
   }
 };
 

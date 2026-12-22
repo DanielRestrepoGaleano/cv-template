@@ -5,6 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CV Builder</title>
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
   <!-- Word generation library via CDN: -->
   <script src="https://unpkg.com/docx@7.7.0/build/index.js"></script>
   <!-- PDF text extraction -->
@@ -29,7 +30,7 @@
   <!-- ── TOOLBAR (hidden on print) ──────────────────────────────────────── -->
   <header class="toolbar no-print" id="toolbar">
     <div class="toolbar-brand-wrap">
-      <span class="brand-mark" aria-hidden="true">CV</span>
+      <img class="brand-logo" src="assets/img/logo.png" alt="" aria-hidden="true" />
       <span class="toolbar-brand">CV Builder</span>
       <span class="save-status" id="save-status" role="status" aria-live="polite">All changes saved</span>
     </div>
@@ -92,7 +93,7 @@
         <!-- Model name -->
         <div class="modal-field">
           <label for="ai-model" id="ai-model-label">🧠 Model name</label>
-          <input type="text" id="ai-model" value="gpt-4o-mini" placeholder="gpt-4o-mini, gpt-4o, claude-3-5-haiku…">
+          <input type="text" id="ai-model" value="gpt-6.2-sol" placeholder="gpt-6.2-sol, claude-haiku-5-5, gemini-3.8-flash…">
         </div>
 
         <!-- API Key -->
@@ -159,7 +160,7 @@
         <!-- Model name -->
         <div class="modal-field">
           <label for="chat-model" id="chat-model-label">🧠 Model name</label>
-          <input type="text" id="chat-model" value="gpt-4o-mini" placeholder="gpt-4o-mini, gpt-4o, claude-3-5-haiku…">
+          <input type="text" id="chat-model" value="gpt-6.2-sol" placeholder="gpt-6.2-sol, claude-haiku-5-5, gemini-3.8-flash…">
         </div>
 
         <!-- API Key -->
@@ -346,6 +347,7 @@
   <script src="assets/js/exports/ats.js"></script>
   <script src="assets/js/ai/providers.js"></script>
   <script src="assets/js/ai/shared.js"></script>
+  <script src="assets/js/ai/markdown.js"></script>
   <script src="assets/js/ai/coaching.js"></script>
   <script src="assets/js/ai/prompts.js"></script>
   <script src="assets/js/ai/import.js"></script>
