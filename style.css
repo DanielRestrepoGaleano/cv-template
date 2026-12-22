@@ -1510,6 +1510,108 @@ body {
   color: var(--color-text-muted);
 }
 
+/* ── Collapsible editor sections ─────────────────────────────────────────── */
+details.form-section > summary.form-section-title {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0;
+  user-select: none;
+}
+
+details.form-section > summary.form-section-title::-webkit-details-marker {
+  display: none;
+}
+
+details.form-section > summary.form-section-title::before {
+  content: '▸';
+  color: var(--color-accent);
+  font-size: 11px;
+  line-height: 1;
+  transition: transform 0.15s ease;
+  display: inline-block;
+}
+
+details.form-section[open] > summary.form-section-title {
+  margin-bottom: 10px;
+}
+
+details.form-section[open] > summary.form-section-title::before {
+  transform: rotate(90deg);
+}
+
+.form-section-title {
+  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
+  text-transform: none;
+  letter-spacing: 0.2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.form-title {
+  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ── Personality ─────────────────────────────────────────────────────────── */
+.toolbar-brand-wrap {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.toolbar-brand {
+  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 1px 3px rgba(32, 42, 51, 0.18);
+  flex-shrink: 0;
+}
+
+.cv-panel {
+  background: linear-gradient(180deg, #F7F8F9 0%, var(--color-background) 45%, #EDF0F2 100%);
+}
+
+.editor-panel {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFB 100%);
+}
+
+.cv-preview {
+  border: 1px solid var(--color-border);
+  box-shadow: 0 8px 28px rgba(32, 42, 51, 0.12);
+}
+
+.toolbar {
+  box-shadow: 0 1px 0 rgba(32, 42, 51, 0.04);
+}
+
+::selection {
+  background: rgba(87, 124, 118, 0.25);
+}
+
 /* ── Visual refinement ───────────────────────────────────────────────────── */
 .form-title { color: var(--color-text-muted); }
 .form-section { border-bottom-color: var(--color-border); }

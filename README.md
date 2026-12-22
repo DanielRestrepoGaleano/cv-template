@@ -17,7 +17,7 @@ Una aplicación web moderna, rápida y 100% del lado del cliente para crear, edi
 - 🛠️ **Sin dependencias pesadas:** HTML, CSS y Vanilla JS. Listo para GitHub Pages.
 - ✍️ **Edición directa en el CV:** Haz clic en un texto del documento para editarlo ahí mismo y saltar al campo exacto del panel.
 - 🔎 **Tamaño de letra ajustable:** Escala la vista previa y el PDF entre 80 % y 125 %.
-- 📎 **Documentos de contexto con IA:** Añade certificados, cursos o notas para que la IA sugiera si conviene incluirlos.
+- 📎 **Adjuntos en el chat con IA:** Adjunta certificados, cursos o notas (PDF, DOCX, TXT o imagen) directo en el chat; el texto se extrae localmente y los PDFs escaneados/imágenes se leen con visión.
 - 📄 **Contador de páginas PDF:** Estima cuántas páginas A4 ocupará el CV mientras editas.
 - ♿ **Responsive y accesible:** Navegación por teclado, foco visible, manejo de foco en modales y vista de una columna en pantallas pequeñas.
 

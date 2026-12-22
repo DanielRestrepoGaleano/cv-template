@@ -2,6 +2,10 @@
 
 /* ── Editor: form generation, dynamic sections, and input handling ─────── */
 
+function _sectionOpenAttr(id) {
+  return (window.__cvSectionOpen && window.__cvSectionOpen[id] === false) ? '' : ' open';
+}
+
 function renderForm() {
   const d = cvData[currentLang];
   const ui = uiLabels[currentLang].form;
@@ -80,6 +84,7 @@ function renderForm() {
     </div>`).join('');
 
   const isEs = currentLang === 'es';
+  const personalTitle = isEs ? 'Datos personales' : 'Personal details';
 
   const photoLabel = isEs ? '📷 Foto de Perfil' : '📷 Profile Photo';
   const photoUploadLbl = isEs ? '📷 Subir foto' : '📷 Upload photo';
@@ -91,8 +96,8 @@ function renderForm() {
   const photoRowStyle = getPhotoData() ? 'display:flex' : 'display:none';
 
   const photoSectionHtml = `
-    <div class="form-section" id="photo-form-section">
-      <p class="form-section-title">${photoLabel}</p>
+    <details class="form-section" id="photo-form-section"${_sectionOpenAttr('photo-form-section')}>
+      <summary class="form-section-title">${photoLabel}</summary>
       <div class="photo-upload-area">
         <img id="photo-preview-thumb" class="photo-thumb" style="${photoThumbStyle}" alt="Vista previa">
         <label class="btn-add photo-upload-label" for="photo-file-input">${photoUploadLbl}</label>
@@ -107,7 +112,7 @@ function renderForm() {
                value="${photoSizeVal}" oninput="setPhotoSize(this.value)">
         <span id="photo-size-val">${photoSizeVal} px</span>
       </div>
-    </div>`;
+    </details>`;
 
   const secConfigTitle = isEs ? '⚙️ Secciones' : '⚙️ Sections';
   const secRenamePh = isEs ? 'Renombrar título…' : 'Rename title…';
@@ -133,8 +138,8 @@ function renderForm() {
   const backupImportLbl = isEs ? 'Importar JSON' : 'Import JSON';
   const backupHelp = isEs ? 'Descarga una copia de tus datos o restaura una copia anterior.' : 'Download a copy of your data or restore a previous copy.';
   const backupSectionHtml = `
-    <div class="form-section" id="data-backup-section">
-      <p class="form-section-title">${backupTitle}</p>
+    <details class="form-section" id="data-backup-section"${_sectionOpenAttr('data-backup-section')}>
+      <summary class="form-section-title">${backupTitle}</summary>
       <p class="backup-help">${backupHelp}</p>
       <div class="backup-actions">
         <button type="button" class="btn-add" onclick="exportCvJson()">${backupExportLbl}</button>
@@ -142,7 +147,7 @@ function renderForm() {
         <input type="file" id="cv-backup-file" accept="application/json,.json" style="display:none" onchange="handleCvBackupImport(this)">
       </div>
       <div id="backup-status" class="backup-status" style="display:none"></div>
-    </div>`;
+    </details>`;
 
   const fontPct = Math.round((typeof getFontScale === 'function' ? getFontScale() : 1) * 100);
   const appearanceTitle = isEs ? '🎨 Apariencia' : '🎨 Appearance';
@@ -151,8 +156,8 @@ function renderForm() {
     ? 'Afecta la vista previa y el PDF impreso. Word/ATS mantienen tamaños estándar.'
     : 'Affects the preview and printed PDF. Word/ATS keep standard sizes.';
   const appearanceSectionHtml = `
-    <div class="form-section" id="appearance-section">
-      <p class="form-section-title">${appearanceTitle}</p>
+    <details class="form-section" id="appearance-section"${_sectionOpenAttr('appearance-section')}>
+      <summary class="form-section-title">${appearanceTitle}</summary>
       <p class="backup-help">${fontSizeHelp}</p>
       <div class="photo-size-row">
         <label for="cv-font-scale">${fontSizeLbl}</label>
@@ -160,59 +165,60 @@ function renderForm() {
                value="${fontPct}" oninput="setFontScale(this.value)">
         <span id="cv-font-scale-val">${fontPct}%</span>
       </div>
-    </div>`;
+    </details>`;
 
   container.innerHTML = `
     ${photoSectionHtml}
     <p class="form-title">${ui.titulo}</p>
-    <div class="form-section">
+    <details class="form-section" id="personal-section"${_sectionOpenAttr('personal-section')}>
+      <summary class="form-section-title">${personalTitle}</summary>
       <label>${ui.nombre}</label>
       <input type="text" data-field="nombre" value="${escHtml(d.nombre)}" />
       <label>${ui.profesion}</label>
       <input type="text" data-field="profesion" value="${escHtml(d.profesion)}" />
-    </div>
-    <div class="form-section">
-      <p class="form-section-title">${ui.secContacto}</p>
+    </details>
+    <details class="form-section" id="contact-section"${_sectionOpenAttr('contact-section')}>
+      <summary class="form-section-title">${ui.secContacto}</summary>
       <label>${ui.direccion}</label>
       <textarea data-field="contacto.direccion" rows="2">${escHtml(d.contacto.direccion)}</textarea>
       <label>${ui.telefono}</label>
       <input type="text" data-field="contacto.telefono" value="${escHtml(d.contacto.telefono)}" />
       <label>${ui.emailLbl}</label>
       <input type="email" data-field="contacto.email" value="${escHtml(d.contacto.email)}" />
-    </div>
-    <div class="form-section">
-      <p class="form-section-title">${ui.secEnlaces}</p>
+    </details>
+    <details class="form-section" id="links-section"${_sectionOpenAttr('links-section')}>
+      <summary class="form-section-title">${ui.secEnlaces}</summary>
       <div id="links-container">${linksHtml}</div>
       <button class="btn-add" onclick="addLink()">${ui.agregarEnlace}</button>
-    </div>
-    <div class="form-section">
-      <p class="form-section-title">${ui.secPerfil}</p>
+    </details>
+    <details class="form-section" id="profile-section"${_sectionOpenAttr('profile-section')}>
+      <summary class="form-section-title">${ui.secPerfil}</summary>
       <textarea data-field="perfil" rows="5">${escHtml(d.perfil)}</textarea>
-    </div>
-    <div class="form-section">
-      <p class="form-section-title">${ui.secExp}</p>
+    </details>
+    <details class="form-section" id="experience-section"${_sectionOpenAttr('experience-section')}>
+      <summary class="form-section-title">${ui.secExp}</summary>
       <div id="exp-container">${expHtml}</div>
       <button class="btn-add" onclick="addExp()">${ui.agregarExp}</button>
-    </div>
-    <div class="form-section">
-      <p class="form-section-title">${ui.secEdu}</p>
+    </details>
+    <details class="form-section" id="education-section"${_sectionOpenAttr('education-section')}>
+      <summary class="form-section-title">${ui.secEdu}</summary>
       <div id="edu-container">${eduHtml}</div>
       <button class="btn-add" onclick="addEdu()">${ui.agregarEdu}</button>
-    </div>
-    <div class="form-section">
-      <p class="form-section-title">${ui.secSkills}</p>
+    </details>
+    <details class="form-section" id="skills-section"${_sectionOpenAttr('skills-section')}>
+      <summary class="form-section-title">${ui.secSkills}</summary>
       <div id="skills-container">${skillsHtml}</div>
       <button class="btn-add" onclick="addSkill()">${ui.agregarSkill}</button>
-    </div>
-    <div class="form-section">
-      <p class="form-section-title">${ui.secCerts}</p>
+    </details>
+    <details class="form-section" id="certs-section"${_sectionOpenAttr('certs-section')}>
+      <summary class="form-section-title">${ui.secCerts}</summary>
       <div id="certs-container">${certsHtml}</div>
       <button class="btn-add" onclick="addCert()">${ui.agregarCert}</button>
-    </div>
-    <div class="form-section">
-      <p class="form-section-title">${secConfigTitle}</p>
+    </details>
+    <details class="form-section" id="sections-section"${_sectionOpenAttr('sections-section')}>
+      <summary class="form-section-title">${secConfigTitle}</summary>
       <div class="section-config-list">${sectionConfigHtml}</div>
-    </div>
+    </details>
     ${appearanceSectionHtml}
     ${backupSectionHtml}`;
 }
@@ -223,6 +229,12 @@ function initFormEvents() {
   if (!container || container.__cvFormBound) return;
   container.__cvFormBound = true;
   container.addEventListener('input', handleInput);
+  container.addEventListener('toggle', function (e) {
+    if (e.target && e.target.tagName === 'DETAILS' && e.target.id) {
+      window.__cvSectionOpen = window.__cvSectionOpen || {};
+      window.__cvSectionOpen[e.target.id] = e.target.open;
+    }
+  }, true);
 }
 
 function handleInput(e) {

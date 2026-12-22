@@ -17,7 +17,7 @@ A modern, fast, 100% client-side web application to create, edit, and export you
 - 🛠️ **Lightweight:** HTML, CSS, and Vanilla JS. Ready for GitHub Pages.
 - ✍️ **Direct CV editing:** Click any text in the document to edit it inline and jump to the exact field in the sidebar.
 - 🔎 **Adjustable font size:** Scale the preview and PDF between 80% and 125%.
-- 📎 **Context documents with AI:** Add certificates, courses or notes so the AI can suggest whether to include them.
+- 📎 **Chat attachments with AI:** Attach certificates, courses or notes (PDF, DOCX, TXT or image) directly in the chat; text is extracted locally and scanned PDFs/images are read with vision.
 - 📄 **PDF page counter:** Estimates how many A4 pages the CV will take while you edit.
 - ♿ **Responsive and accessible:** Keyboard navigation, visible focus, modal focus handling and a single-column view on small screens.
 
