@@ -63,10 +63,10 @@ const COACH_MODE_INSTRUCTIONS = {
   job: 'If the message contains a job description, compare it with the CV: matching experience, matching skills, missing or under-demonstrated requirements, important keywords, and wording opportunities. Never invent qualifications.',
   targeted: 'Suggest how to adapt the CV to the job description in the message, using only the real information present. Present suggestions as reviewable edits and clearly say nothing has been changed.',
   generate: 'Help draft professional descriptions, experience summaries, or profile statements from information the user provides. Clearly distinguish user-provided facts from suggested wording, and mark anything that still needs confirmation.',
-  docs: 'Review the provided context documents (certificates, courses, notes). For each document, say whether it is worth adding to the CV, why, and suggest where and how to phrase it. Do not add anything automatically and do not invent facts.'
+  docs: 'Review the attached documents (certificates, courses, notes). For each document, say whether it is worth adding to the CV, why, and suggest where and how to phrase it. Do not add anything automatically and do not invent facts.'
 };
 
-function _buildCoachPrompt(mode, userMessage) {
+function _buildCoachPrompt(mode, userMessage, attachments) {
   const targetLanguage = currentLang === 'es' ? 'Spanish' : 'English';
   const history = _getChatThread()
     .slice(-8)
@@ -79,9 +79,22 @@ function _buildCoachPrompt(mode, userMessage) {
     ? buildCvSnapshot(currentLang)
     : (typeof cvData !== 'undefined' && cvData[currentLang] ? JSON.stringify(cvData[currentLang], null, 2) : '');
   const instruction = COACH_MODE_INSTRUCTIONS[mode] || COACH_MODE_INSTRUCTIONS.general;
-  const docsText = (typeof getContextDocsPromptText === 'function') ? getContextDocsPromptText(12000) : '';
-  const docsBlock = docsText
-    ? `\nContext documents (user-provided; use only as supporting context and never invent facts):\n---\n${docsText}\n---\n`
+  const attList = Array.isArray(attachments) ? attachments : [];
+  let attText = '';
+  if (attList.length) {
+    attList.forEach(function (att) {
+      if (att.text) {
+        attText += `\n--- Attached file: ${att.name} (text) ---\n${att.text}\n`;
+      } else if (att.media && att.media.length) {
+        attText += `\nAttached visual file: ${att.name} (${att.media.length} image(s) sent separately; read them visually${att.pages > att.media.length ? ', first ' + att.media.length + ' of ' + att.pages + ' pages' : ''}).\n`;
+      } else {
+        attText += `\nAttached file: ${att.name} (no readable content).\n`;
+      }
+    });
+    if (attText.length > 16000) attText = attText.slice(0, 16000);
+  }
+  const attachmentsBlock = attList.length
+    ? `\nAttached user files (use only what is provided; never invent facts):${attText}\n`
     : '';
 
   return `You are a helpful CV coach inside a browser-based CV builder.
@@ -90,7 +103,7 @@ Only discuss the CV shown on the page. Do not claim to edit it, do not output JS
 Never fabricate qualifications, skills, dates, or metrics.
 
 Mode: ${instruction}
-${docsBlock}
+${attachmentsBlock}
 
 Current CV snapshot:
 ---

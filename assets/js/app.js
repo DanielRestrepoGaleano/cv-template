@@ -86,7 +86,6 @@ function init() {
 
   initPhoto();
   if (typeof loadSettings === 'function') loadSettings();
-  if (typeof loadContextDocs === 'function') loadContextDocs();
   loadChatState();
   document.getElementById('html-root').lang = currentLang;
   updateToolbar();
@@ -96,6 +95,7 @@ function init() {
   initFormEvents();
   if (typeof initInlineEditing === 'function') initInlineEditing();
   if (typeof initModalA11y === 'function') initModalA11y();
+  if (typeof initChatAttachments === 'function') initChatAttachments();
 
   const saveEl = document.getElementById('save-status');
   if (saveEl) saveEl.textContent = currentLang === 'es' ? 'Cambios guardados' : 'All changes saved';

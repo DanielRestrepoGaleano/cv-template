@@ -239,6 +239,20 @@
       <div id="chat-status" class="chat-status" style="display:none"></div>
       <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
 
+      <div class="chat-attachments no-print">
+        <div class="chat-attachments-toolbar">
+          <label class="chat-attach-btn" id="chat-attach-button" for="chat-attachment-input">📎 Attach</label>
+          <input type="file" id="chat-attachment-input" accept=".pdf,.docx,.txt,.md,.jpg,.jpeg,.png,.webp,.avif" multiple style="display:none" onchange="handleChatAttachmentSelect(this)">
+          <label class="chat-force-vision" for="chat-force-vision">
+            <input type="checkbox" id="chat-force-vision">
+            <span id="chat-force-vision-label">Read PDF as image</span>
+          </label>
+        </div>
+        <div id="chat-attachments-list" class="chat-attachments-list"></div>
+        <div id="chat-attachment-status" class="chat-attachment-status" style="display:none"></div>
+        <div id="chat-attach-hint" class="chat-attachments-hint">PDF, DOCX, TXT or image</div>
+      </div>
+
       <div class="chat-composer">
         <textarea id="chat-input" rows="3" placeholder="Write your question about the CV…"
           onkeydown="handleChatComposerKeydown(event)"></textarea>
@@ -334,7 +348,7 @@
   <script src="assets/js/ai/coaching.js"></script>
   <script src="assets/js/ai/prompts.js"></script>
   <script src="assets/js/ai/import.js"></script>
-  <script src="assets/js/ai/context-docs.js"></script>
+  <script src="assets/js/ai/chat-attachments.js"></script>
   <script src="assets/js/app.js"></script>
 
 </body>

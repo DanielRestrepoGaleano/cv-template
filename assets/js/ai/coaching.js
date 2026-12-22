@@ -187,13 +187,14 @@ async function sendChatMessage() {
 
   const provider = providerEl.value;
   const model = modelEl.value.trim();
-  const message = inputEl.value.trim();
+  let message = inputEl.value.trim();
   const modeEl = document.getElementById('chat-mode');
   const mode = modeEl ? modeEl.value : 'general';
+  const attachments = (typeof getPendingChatAttachments === 'function') ? getPendingChatAttachments().slice() : [];
 
   if (!provider) { _setChatStatus('error', chatTexts.validation.providerRequired); return; }
   if (!model) { _setChatStatus('error', chatTexts.validation.modelRequired); return; }
-  if (!message) { _setChatStatus('error', chatTexts.validation.empty); return; }
+  if (!message && !attachments.length) { _setChatStatus('error', chatTexts.validation.empty); return; }
   if (message.length > CHAT_MAX_MESSAGE_CHARS) {
     _setChatStatus('error', chatTexts.validation.tooLong);
     return;
@@ -205,19 +206,37 @@ async function sendChatMessage() {
     return;
   }
 
+  if (!message && attachments.length) {
+    message = currentLang === 'es' ? 'Revisa los archivos adjuntos.' : 'Review the attached files.';
+  }
+
   inputEl.value = '';
-  _appendChatMessage('user', message, currentLang === 'es' ? 'Tú' : 'You');
+  let displayMessage = message;
+  if (attachments.length) {
+    displayMessage += '\n\n📎 ' + attachments.map(function (att) { return att.name; }).join(', ');
+  }
+  _appendChatMessage('user', displayMessage, currentLang === 'es' ? 'Tú' : 'You');
   _setChatStatus('info', chatTexts.status.sending);
   _setChatBusy(true);
   if (sendBtn) sendBtn.disabled = true;
 
   try {
-    const prompt = _buildCoachPrompt(mode, message);
-    const reply = await _callProvider(provider, key, model, prompt);
+    const prompt = _buildCoachPrompt(mode, message, attachments);
+    const media = [];
+    attachments.forEach(function (att) {
+      (att.media || []).forEach(function (m) { media.push(m); });
+    });
+    const reply = await _callProvider(provider, key, model, prompt, media);
     _appendChatMessage('assistant', String(reply || '').trim() || (currentLang === 'es' ? 'No recibí una respuesta válida.' : 'I did not receive a valid response.'), currentLang === 'es' ? 'IA' : 'AI');
     _setChatStatus('success', chatTexts.status.ready);
+    if (typeof clearChatAttachments === 'function') clearChatAttachments();
   } catch (err) {
-    const msg = err && err.message ? err.message : chatTexts.status.error;
+    let msg = err && err.message ? err.message : chatTexts.status.error;
+    if (attachments.some(function (a) { return a.media && a.media.length; })) {
+      msg += currentLang === 'es'
+        ? ' (si el modelo no admite imágenes, usa uno con visión).'
+        : ' (if the model does not support images, switch to a vision-capable model).';
+    }
     _appendChatMessage('error', (currentLang === 'es' ? 'Error: ' : 'Error: ') + msg, currentLang === 'es' ? 'Error' : 'Error');
     _setChatStatus('error', chatTexts.status.error + ' ' + msg);
   } finally {

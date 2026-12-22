@@ -181,7 +181,7 @@ async function runAIImport() {
 
     _setStatus('info', importTexts.status.sending);
     const prompt = _buildPrompt(text);
-    const rawResp = await _callProvider(provider, _tempKey, model, prompt);
+    const rawResp = await _callProvider(provider, _tempKey, model, prompt, null, { jsonMode: true });
 
     _clearKey();
     _setStatus('info', importTexts.status.processing);

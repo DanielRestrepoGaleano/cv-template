@@ -249,6 +249,7 @@ function syncChatLanguageUI() {
   _applyChatUiState();
 
   renderChatMessages();
+  if (typeof renderChatAttachments === 'function') renderChatAttachments();
 }
 
 function _applyChatUiState() {
