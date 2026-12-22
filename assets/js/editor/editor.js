@@ -147,9 +147,13 @@ function renderForm() {
   const fontPct = Math.round((typeof getFontScale === 'function' ? getFontScale() : 1) * 100);
   const appearanceTitle = isEs ? '🎨 Apariencia' : '🎨 Appearance';
   const fontSizeLbl = isEs ? 'Tamaño de letra del CV:' : 'CV font size:';
+  const fontSizeHelp = isEs
+    ? 'Afecta la vista previa y el PDF impreso. Word/ATS mantienen tamaños estándar.'
+    : 'Affects the preview and printed PDF. Word/ATS keep standard sizes.';
   const appearanceSectionHtml = `
     <div class="form-section" id="appearance-section">
       <p class="form-section-title">${appearanceTitle}</p>
+      <p class="backup-help">${fontSizeHelp}</p>
       <div class="photo-size-row">
         <label for="cv-font-scale">${fontSizeLbl}</label>
         <input type="range" id="cv-font-scale" min="80" max="125" step="5"

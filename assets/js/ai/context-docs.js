@@ -123,6 +123,7 @@ async function handleContextDocUpload(input) {
       });
     } catch (e) {
       _contextDocStatus(false, (isEs ? 'No se pudo añadir ' : 'Could not add ') + file.name + ': ' + (e && e.message ? e.message : 'error'));
+      saveContextDocs();
       refreshContextDocsList();
       return;
     }
