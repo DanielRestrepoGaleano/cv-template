@@ -33,7 +33,9 @@ function _visibleModalOverlay() {
   const overlays = document.querySelectorAll('.modal-overlay');
   for (let i = 0; i < overlays.length; i++) {
     const el = overlays[i];
-    if (el && el.style.display !== 'none' && el.offsetParent !== null) return el;
+    if (!el || (el.style && el.style.display === 'none')) continue;
+    const style = (typeof window !== 'undefined' && window.getComputedStyle) ? window.getComputedStyle(el) : null;
+    if (!style || style.display !== 'none') return el;
   }
   return null;
 }
