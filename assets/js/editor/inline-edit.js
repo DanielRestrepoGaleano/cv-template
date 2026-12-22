@@ -49,7 +49,26 @@ function _findEditorControl(path) {
   return null;
 }
 
-function focusEditorForPath(path) {
+function _getCaretOffset(el, x, y) {
+  try {
+    let node = null;
+    let offset = 0;
+    if (document.caretRangeFromPoint) {
+      const r = document.caretRangeFromPoint(x, y);
+      if (r) { node = r.startContainer; offset = r.startOffset; }
+    } else if (document.caretPositionFromPoint) {
+      const p = document.caretPositionFromPoint(x, y);
+      if (p) { node = p.offsetNode; offset = p.offset; }
+    }
+    if (!node || !el.contains(node)) return null;
+    const pre = document.createRange();
+    pre.selectNodeContents(el);
+    pre.setEnd(node, offset);
+    return pre.toString().length;
+  } catch (_) { return null; }
+}
+
+function focusEditorForPath(path, charOffset) {
   const panel = document.getElementById('editor-panel');
   if (panel && panel.classList.contains('collapsed')) {
     panel.classList.remove('collapsed');
@@ -59,6 +78,24 @@ function focusEditorForPath(path) {
   if (!control) return;
   control.scrollIntoView({ behavior: 'smooth', block: 'center' });
   try { control.focus({ preventScroll: true }); } catch (_) { control.focus(); }
+  if (typeof charOffset === 'number') {
+    let selOffset = charOffset;
+    const m = path.match(/^experiencia\.(\d+)\.logros\.(\d+)$/);
+    if (m) {
+      const exp = (cvData[currentLang].experiencia || [])[parseInt(m[1], 10)] || {};
+      const j = parseInt(m[2], 10);
+      let base = 0;
+      for (let k = 0; k < j; k++) base += String((exp.logros || [])[k] || '').length + 1;
+      selOffset = base + charOffset;
+    } else if (path === 'contacto.direccion') {
+      selOffset = null; // <br> separators make offsets ambiguous
+    }
+    if (selOffset != null && typeof control.setSelectionRange === 'function') {
+      const len = (control.value || '').length;
+      const pos = Math.max(0, Math.min(len, selOffset));
+      try { control.setSelectionRange(pos, pos); } catch (_) { /* input may not support selection */ }
+    }
+  }
   control.classList.add('field-highlight');
   setTimeout(function () { control.classList.remove('field-highlight'); }, 1600);
 }
@@ -154,7 +191,8 @@ function _handlePreviewClick(event) {
   if (target.isContentEditable) return;
   event.preventDefault();
   const path = target.getAttribute('data-edit');
-  focusEditorForPath(path);
+  const caretOffset = _getCaretOffset(target, event.clientX, event.clientY);
+  focusEditorForPath(path, caretOffset);
   _startInlineEdit(target, path, event.clientX, event.clientY);
 }
 
