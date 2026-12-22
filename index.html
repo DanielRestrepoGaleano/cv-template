@@ -28,7 +28,10 @@
 
   <!-- ── TOOLBAR (hidden on print) ──────────────────────────────────────── -->
   <header class="toolbar no-print" id="toolbar">
-    <span class="toolbar-brand">📄 CV Builder</span>
+    <div class="toolbar-brand-wrap">
+      <span class="toolbar-brand">CV Builder</span>
+      <span class="save-status" id="save-status" role="status" aria-live="polite">All changes saved</span>
+    </div>
     <div class="toolbar-actions">
       <form action="https://www.paypal.com/donate" method="post" target="_top">
         <input type="hidden" name="hosted_button_id" value="PBKYLA7JRNN3U" />
@@ -292,10 +295,31 @@
     </div>
   </div>
 
-  <script src="data.js"></script>
-  <script src="photo-upload.js"></script>
-  <script src="ai-import.js"></script>
-  <script src="app.js"></script>
+  <!-- ── STATUS BAR (hidden on print) ─────────────────────────────────────── -->
+  <footer class="status-bar no-print" id="status-bar">
+    <span class="status-bar-item">PDF document</span>
+    <span class="status-bar-item pdf-counter" id="page-counter">1 page</span>
+    <span class="status-bar-item pdf-meta" id="pdf-meta">A4 · Portrait</span>
+  </footer>
+
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/localization/data.js"></script>
+  <script src="assets/js/core/state.js"></script>
+  <script src="assets/js/core/storage.js"></script>
+  <script src="assets/js/core/events.js"></script>
+  <script src="assets/js/media/photo-upload.js"></script>
+  <script src="assets/js/editor/editor.js"></script>
+  <script src="assets/js/preview/preview.js"></script>
+  <script src="assets/js/preview/pagination.js"></script>
+  <script src="assets/js/exports/pdf.js"></script>
+  <script src="assets/js/exports/word.js"></script>
+  <script src="assets/js/exports/ats.js"></script>
+  <script src="assets/js/ai/providers.js"></script>
+  <script src="assets/js/ai/shared.js"></script>
+  <script src="assets/js/ai/coaching.js"></script>
+  <script src="assets/js/ai/prompts.js"></script>
+  <script src="assets/js/ai/import.js"></script>
+  <script src="assets/js/app.js"></script>
 
 </body>
 

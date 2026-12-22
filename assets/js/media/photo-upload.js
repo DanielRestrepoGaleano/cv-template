@@ -12,34 +12,31 @@ const PHOTO_SIZE_DEF    = 100;
 /* ── Module state (shared across languages) ──────────────────────────────── */
 let cvPhotoData = null;  // base64 data-URL or null
 let cvPhotoSize = PHOTO_SIZE_DEF;  // frame width in px
+let photoStorageError = null;  // last persistence failure message
+
+function getPhotoStorageError() { return photoStorageError; }
 
 /* ── Persistence ─────────────────────────────────────────────────────────── */
 
 function initPhoto() {
-  try {
-    const saved = localStorage.getItem('cvPhoto');
-    if (saved && saved.startsWith('data:image/')) {
-      cvPhotoData = saved;
-    }
-  } catch (_) { /* storage unavailable */ }
+  const saved = storageRead('cvPhoto');
+  if (saved && saved.startsWith('data:image/')) {
+    cvPhotoData = saved;
+  }
 
-  try {
-    const raw = parseInt(localStorage.getItem('cvPhotoSize'), 10);
-    if (raw >= PHOTO_SIZE_MIN && raw <= PHOTO_SIZE_MAX) cvPhotoSize = raw;
-  } catch (_) { /* ignore */ }
+  const raw = parseInt(storageRead('cvPhotoSize'), 10);
+  if (raw >= PHOTO_SIZE_MIN && raw <= PHOTO_SIZE_MAX) cvPhotoSize = raw;
 }
 
 function _savePhoto() {
-  try {
-    if (cvPhotoData) {
-      localStorage.setItem('cvPhoto', cvPhotoData);
-    } else {
-      localStorage.removeItem('cvPhoto');
-    }
-    localStorage.setItem('cvPhotoSize', String(cvPhotoSize));
-  } catch (e) {
-    // Storage may be full (large images); inform user once
-    console.warn('No se pudo guardar la foto en localStorage:', e.message);
+  if (cvPhotoData) {
+    const ok = storageWrite('cvPhoto', cvPhotoData) && storageWrite('cvPhotoSize', String(cvPhotoSize));
+    photoStorageError = ok ? null : (getStorageError() || 'The photo could not be saved (storage full).');
+    if (!ok) console.warn('No se pudo guardar la foto en localStorage:', photoStorageError);
+  } else {
+    storageRemove('cvPhoto');
+    storageWrite('cvPhotoSize', String(cvPhotoSize));
+    photoStorageError = null;
   }
 }
 

@@ -41,12 +41,18 @@ Tu información es solo tuya:
 ## 🏗️ Estructura del Proyecto
 
 ```text
-├── index.html         ← Entrada principal
-├── style.css          ← Estilos (responsive, chat, print)
-├── data.js            ← Modelo de datos y etiquetas UI
-├── app.js             ← Lógica principal y exportaciones (PDF, Word, ATS)
-├── ai-import.js       ← Lógica de Chat IA e importación de archivos
-└── photo-upload.js    ← Gestión de fotos de perfil
+├── index.html                 ← Entrada principal
+├── style.css                  ← Estilos (UI, responsive, print)
+├── style-ats.css              ← Estilos del modal ATS
+└── assets/js/
+    ├── core/                  ← utils, state, storage, events
+    ├── localization/data.js   ← Etiquetas UI y datos por defecto
+    ├── media/photo-upload.js  ← Gestión de fotos de perfil
+    ├── editor/editor.js       ← Formulario y secciones dinámicas
+    ├── preview/               ← Vista previa y paginación
+    ├── exports/               ← Exportaciones PDF, Word y ATS
+    ├── ai/                    ← Proveedores, prompts, importación y chat IA
+    └── app.js                 ← Arranque y orquestación
 ```
 
 ---

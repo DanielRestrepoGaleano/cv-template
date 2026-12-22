@@ -1221,3 +1221,42 @@ body {
     max-width: 100%;
   }
 }
+
+/* ── Data backup ─────────────────────────────────────────────────────────── */
+.backup-help {
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.backup-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.backup-actions .btn-add {
+  display: block;
+  text-align: center;
+}
+
+.backup-status {
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.5;
+  border-radius: 3px;
+  padding: 6px 8px;
+}
+
+.backup-status.ok {
+  background: #e6f4ea;
+  color: #1b6b35;
+  border: 1px solid #b7dfbf;
+}
+
+.backup-status.err {
+  background: #fce8e8;
+  color: #b91c1c;
+  border: 1px solid #f5bcbc;
+}

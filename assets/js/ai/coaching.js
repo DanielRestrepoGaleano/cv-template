@@ -1,0 +1,227 @@
+'use strict';
+
+/* ── AI coaching chat: state, persistence, and UI ───────────────────────── */
+
+const CHAT_THREADS = {
+  es: [],
+  en: []
+};
+const CHAT_STORAGE_KEY = 'cv-chat-state-v1';
+const CHAT_MAX_MESSAGE_CHARS = 2000;
+const CHAT_MAX_CONTEXT_CHARS = 12000;
+let _chatBusy = false;
+
+function _defaultChatPrefs() {
+  return {
+    provider: 'openai',
+    model: 'gpt-4o-mini',
+    open: false
+  };
+}
+
+let CHAT_PREFS = {
+  es: _defaultChatPrefs(),
+  en: _defaultChatPrefs()
+};
+
+function _cloneChatPrefs(source) {
+  return Object.assign(_defaultChatPrefs(), source || {});
+}
+
+function _getChatPrefs() {
+  if (!CHAT_PREFS[currentLang]) CHAT_PREFS[currentLang] = _defaultChatPrefs();
+  CHAT_PREFS[currentLang] = _cloneChatPrefs(CHAT_PREFS[currentLang]);
+  return CHAT_PREFS[currentLang];
+}
+
+function _persistChatState() {
+  storageWrite(CHAT_STORAGE_KEY, JSON.stringify({
+    threads: CHAT_THREADS,
+    prefs: CHAT_PREFS
+  }));
+}
+
+function loadChatState() {
+  const raw = storageRead(CHAT_STORAGE_KEY);
+  if (!raw) return;
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed && parsed.threads) {
+      CHAT_THREADS.es = Array.isArray(parsed.threads.es) ? parsed.threads.es : [];
+      CHAT_THREADS.en = Array.isArray(parsed.threads.en) ? parsed.threads.en : [];
+    }
+    if (parsed && parsed.prefs) {
+      CHAT_PREFS.es = _cloneChatPrefs(parsed.prefs.es);
+      CHAT_PREFS.en = _cloneChatPrefs(parsed.prefs.en);
+    }
+  } catch (_) {
+    CHAT_THREADS.es = [];
+    CHAT_THREADS.en = [];
+    CHAT_PREFS.es = _defaultChatPrefs();
+    CHAT_PREFS.en = _defaultChatPrefs();
+  }
+}
+
+function _getChatThread() {
+  return CHAT_THREADS[currentLang] || CHAT_THREADS.en;
+}
+
+function _ensureChatWelcome() {
+  const chatTexts = _getChatTexts();
+  const thread = _getChatThread();
+  if (!thread.length && chatTexts) {
+    thread.push({ role: 'assistant', text: chatTexts.welcome, meta: '' });
+  }
+}
+
+function _escapeChatText(text) {
+  return escHtml(String(text || '')).replace(/\n/g, '<br>');
+}
+
+function renderChatMessages() {
+  const container = document.getElementById('chat-messages');
+  if (!container) return;
+
+  const chatTexts = _getChatTexts();
+  const thread = _getChatThread();
+  _ensureChatWelcome();
+
+  if (!thread.length) {
+    container.innerHTML = `<div class="chat-empty-state">${_escapeChatText(chatTexts.emptyState)}</div>`;
+    return;
+  }
+
+  container.innerHTML = thread.map(function (message) {
+    const role = message.role || 'assistant';
+    const meta = message.meta || (role === 'user' ? (currentLang === 'es' ? 'Tú' : 'You') : (currentLang === 'es' ? 'IA' : 'AI'));
+    return `
+      <div class="chat-message ${escHtml(role)}">
+        <div class="chat-message-bubble">${_escapeChatText(message.text)}</div>
+        <div class="chat-message-meta">${escHtml(meta)}</div>
+      </div>`;
+  }).join('');
+
+  container.scrollTop = container.scrollHeight;
+}
+
+function _appendChatMessage(role, text, meta) {
+  const thread = _getChatThread();
+  thread.push({ role: role, text: String(text || ''), meta: meta || '' });
+  _persistChatState();
+  renderChatMessages();
+}
+
+function _setChatBusy(busy) {
+  _chatBusy = !!busy;
+  const sendBtn = document.getElementById('btn-chat-send');
+  const input = document.getElementById('chat-input');
+  if (sendBtn) sendBtn.disabled = _chatBusy;
+  if (input) input.disabled = _chatBusy;
+}
+
+function _captureChatKey() {
+  return _chatTempKey;
+}
+
+function openChatPanel() {
+  const panel = document.getElementById('chat-panel');
+  if (!panel) return;
+  const prefs = _getChatPrefs();
+  prefs.open = true;
+  _persistChatState();
+  panel.classList.remove('hidden');
+  panel.setAttribute('aria-hidden', 'false');
+  syncChatLanguageUI();
+  _ensureChatWelcome();
+  renderChatMessages();
+  const input = document.getElementById('chat-input');
+  if (input) input.focus();
+}
+
+function closeChatPanel() {
+  const panel = document.getElementById('chat-panel');
+  if (!panel) return;
+  const prefs = _getChatPrefs();
+  prefs.open = false;
+  _persistChatState();
+  panel.classList.add('hidden');
+  panel.setAttribute('aria-hidden', 'true');
+  _setChatStatus('', '');
+}
+
+function toggleChatPanel(forceOpen) {
+  const panel = document.getElementById('chat-panel');
+  if (!panel) return;
+  const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : panel.classList.contains('hidden');
+  if (shouldOpen) {
+    openChatPanel();
+  } else {
+    closeChatPanel();
+  }
+}
+
+function clearChatMessages() {
+  CHAT_THREADS[currentLang] = [];
+  _setChatStatus('', '');
+  _ensureChatWelcome();
+  _persistChatState();
+  renderChatMessages();
+}
+
+function handleChatComposerKeydown(event) {
+  if (event.key === 'Enter' && !event.shiftKey) {
+    event.preventDefault();
+    sendChatMessage();
+  }
+}
+
+async function sendChatMessage() {
+  const chatTexts = _getChatTexts();
+  const providerEl = document.getElementById('chat-provider');
+  const modelEl = document.getElementById('chat-model');
+  const inputEl = document.getElementById('chat-input');
+  const sendBtn = document.getElementById('btn-chat-send');
+
+  if (!providerEl || !modelEl || !inputEl) return;
+  if (_chatBusy) return;
+
+  const provider = providerEl.value;
+  const model = modelEl.value.trim();
+  const message = inputEl.value.trim();
+
+  if (!provider) { _setChatStatus('error', chatTexts.validation.providerRequired); return; }
+  if (!model) { _setChatStatus('error', chatTexts.validation.modelRequired); return; }
+  if (!message) { _setChatStatus('error', chatTexts.validation.empty); return; }
+  if (message.length > CHAT_MAX_MESSAGE_CHARS) {
+    _setChatStatus('error', chatTexts.validation.tooLong);
+    return;
+  }
+
+  const key = _captureChatKey();
+  if (!key) {
+    _setChatStatus('error', chatTexts.validation.apiKeyRequired);
+    return;
+  }
+
+  inputEl.value = '';
+  _appendChatMessage('user', message, currentLang === 'es' ? 'Tú' : 'You');
+  _setChatStatus('info', chatTexts.status.sending);
+  _setChatBusy(true);
+  if (sendBtn) sendBtn.disabled = true;
+
+  try {
+    const prompt = _buildChatPrompt(message);
+    const reply = await _callProvider(provider, key, model, prompt);
+    _appendChatMessage('assistant', String(reply || '').trim() || (currentLang === 'es' ? 'No recibí una respuesta válida.' : 'I did not receive a valid response.'), currentLang === 'es' ? 'IA' : 'AI');
+    _setChatStatus('success', chatTexts.status.ready);
+  } catch (err) {
+    const msg = err && err.message ? err.message : chatTexts.status.error;
+    _appendChatMessage('error', (currentLang === 'es' ? 'Error: ' : 'Error: ') + msg, currentLang === 'es' ? 'Error' : 'Error');
+    _setChatStatus('error', chatTexts.status.error + ' ' + msg);
+  } finally {
+    _setChatBusy(false);
+    if (sendBtn) sendBtn.disabled = false;
+    if (inputEl) inputEl.focus();
+    _persistChatState();
+  }
+}

@@ -41,12 +41,18 @@ Your data stays on your machine:
 ## 🏗️ Project Structure
 
 ```text
-├── index.html         ← Main entry point
-├── style.css          ← Styles (toolbar, preview, AI chat, print)
-├── data.js            ← Data model and UI labels
-├── app.js             ← Core logic and export functions (PDF, Word, ATS)
-├── ai-import.js       ← AI Chat and PDF/Word import logic
-└── photo-upload.js    ← Profile photo management
+├── index.html                 ← Main entry point
+├── style.css                  ← Styles (UI, responsive, print)
+├── style-ats.css              ← ATS modal styles
+└── assets/js/
+    ├── core/                  ← utils, state, storage, events
+    ├── localization/data.js   ← UI labels and default data
+    ├── media/photo-upload.js  ← Profile photo management
+    ├── editor/editor.js       ← Form and dynamic sections
+    ├── preview/               ← Preview and pagination
+    ├── exports/               ← PDF, Word and ATS exports
+    ├── ai/                    ← Providers, prompts, import and coaching chat
+    └── app.js                 ← Boot and orchestration
 ```
 
 ---
