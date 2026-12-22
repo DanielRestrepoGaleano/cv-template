@@ -2037,3 +2037,89 @@ textarea:focus-visible,
 .chat-panel {
   width: min(480px, calc(100vw - 24px));
 }
+
+/* ── Guides menu in the toolbar ─────────────────────────────────────────── */
+.toolbar-guides {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.toolbar-guides > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.toolbar-guides > summary::-webkit-details-marker {
+  display: none;
+}
+
+.toolbar-guides > summary:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.toolbar-guides > summary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.guides-caret {
+  font-size: 9px;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+.toolbar-guides[open] .guides-caret {
+  transform: rotate(180deg);
+}
+
+html[lang="en"] .guides-label-es,
+html[lang="es"] .guides-label-en {
+  display: none;
+}
+
+.toolbar-guides-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 350;
+  min-width: 210px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: 0 12px 30px rgba(32, 42, 51, 0.18);
+}
+
+.toolbar-guides-menu a {
+  display: block;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.toolbar-guides-menu a:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-accent);
+}
+
+.toolbar-guides-menu a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
