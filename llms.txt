@@ -1,0 +1,26 @@
+# CV Builder
+
+> Free, browser-based CV builder and ATS-friendly resume creator with optional Bring-Your-Own-Key (BYOK) AI assistance. Runs locally in the browser with no registration, subscriptions, or watermarks.
+
+## Main Pages
+
+- [CV Builder App](https://danielrestrepogaleano.github.io/cv-template/): Interactive web application to create, edit, and export resumes in real time.
+- [English Guide](https://danielrestrepogaleano.github.io/cv-template/en/): Overview and guide for creating visual CVs, ATS-friendly DOCX files, and using AI help.
+- [Guía en español](https://danielrestrepogaleano.github.io/cv-template/es/): Resumen y guía en español para crear hojas de vida visuales, versión ATS y usar asistencia opcional con IA.
+
+## AI Agent Skill
+
+- [cv-builder-ats-coach on Agensi](https://www.agensi.io/skills/cv-builder-ats-coach): Free AI agent skill version of CV Builder for generating visual HTML/PDF and ATS-ready resumes directly inside AI agents.
+
+## Key Features
+
+- Visual CV editor with live preview and inline editing.
+- PDF export through the browser print dialog.
+- Word (DOCX) export and ATS-friendly DOCX export.
+- Optional AI-powered CV import (PDF or DOCX) and AI chat assistant using OpenAI, Claude, Gemini, or Groq.
+- Privacy-first BYOK model: API keys stay strictly in browser memory during the session and are never stored on any server.
+- Bilingual interface (English and Spanish) with local browser storage.
+
+## Source & Metadata
+
+- [Sitemap](https://danielrestrepogaleano.github.io/cv-template/sitemap.xml)
